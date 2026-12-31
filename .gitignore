@@ -1,0 +1,40 @@
+# Sekrety: nigdy w repozytorium
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dane usług (kopie w R2, nie w git)
+pb_data/
+**/pb_data/
+n8n_data/
+caddy_data/
+caddy_config/
+
+# Python (extractor/)
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend (frontend/)
+node_modules/
+dist/
+.vite/
+*.local
+
+# Claude Code: ustawienia osobiste i pliki robocze
+.claude/settings.local.json
+.claude/worktrees/
+
+# System i edytory
+.DS_Store
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json

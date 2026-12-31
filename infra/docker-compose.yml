@@ -1,0 +1,77 @@
+# Stos: Caddy (TLS), n8n, PocketBase, ekstraktor.
+# Uruchomienie z katalogu infra/:  docker compose up -d --build
+# Zmienne: .env.example.
+# Na zewnątrz wystawiony jest tylko Caddy (80/443); reszta tylko w sieci Docker.
+
+services:
+  caddy:
+    image: caddy:2.11.7-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?ustaw DOMAIN w pliku z sekretami}
+      ACME_EMAIL: ${ACME_EMAIL:?ustaw ACME_EMAIL}
+      ADMIN_USER: ${ADMIN_USER:?ustaw ADMIN_USER}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?ustaw ADMIN_PASSWORD_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - n8n
+      - pocketbase
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.46.4
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      GENERIC_TIMEZONE: Europe/Warsaw
+      TZ: Europe/Warsaw
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?ustaw N8N_ENCRYPTION_KEY}
+      N8N_HOST: n8n.${DOMAIN}
+      N8N_PROTOCOL: https
+      N8N_PROXY_HOPS: "1"
+      N8N_EDITOR_BASE_URL: https://n8n.${DOMAIN}/
+      N8N_WEBHOOK_URL: https://n8n.${DOMAIN}/
+      EXECUTIONS_DATA_SAVE_ON_ERROR: all
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "336"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  pocketbase:
+    build: ../pocketbase
+    image: vps-n8n-stack/pocketbase:0.40.5
+    restart: unless-stopped
+    mem_limit: 256m
+    volumes:
+      - pb_data:/pb/pb_data
+      - ../pocketbase/pb_migrations:/pb/pb_migrations
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  extractor:
+    build: ../extractor
+    image: vps-n8n-stack/extractor:0.1.0
+    restart: unless-stopped
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  caddy_data:
+  caddy_config:
+  n8n_data:
+  pb_data:

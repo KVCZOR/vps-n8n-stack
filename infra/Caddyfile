@@ -1,0 +1,23 @@
+# Caddy: automatyczne certyfikaty TLS i routing subdomen.
+# Zmienne {$...} pochodzą z environment w docker-compose.yml.
+# Panel PocketBase (/_/) i edytor n8n są dodatkowo za hasłem Caddy
+# (basic_auth) — warstwa przed własnym logowaniem tych usług.
+{
+	email {$ACME_EMAIL}
+}
+
+api.{$DOMAIN} {
+	# API (/api/*) zostaje publiczne dla frontendu; chronią je reguły PocketBase.
+	@admin path /_/*
+	basic_auth @admin {
+		{$ADMIN_USER} {$ADMIN_PASSWORD_HASH}
+	}
+	reverse_proxy pocketbase:8090
+}
+
+n8n.{$DOMAIN} {
+	basic_auth {
+		{$ADMIN_USER} {$ADMIN_PASSWORD_HASH}
+	}
+	reverse_proxy n8n:5678
+}
