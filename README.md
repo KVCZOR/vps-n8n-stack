@@ -37,7 +37,7 @@ Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubunt
 
 ## Mój udział i udział AI
 
-Konfigurację i instrukcję przygotował Claude według moich decyzji. Ja wykonałem instalację na serwerze: wpisywałem komendy, sprawdzałem wyniki, założyłem konta i ustawiłem DNS.
+Serwer zainstalowałem z pomocą AI. Claude przygotował konfigurację i instrukcję, a ja według niej ręcznie wykonałem wszystkie kroki na serwerze.
 
 ## Czego jeszcze brakuje
 
