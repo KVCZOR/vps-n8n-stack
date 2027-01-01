@@ -1,10 +1,10 @@
 # Serwer VPS pod automatyzacje n8n
 
-Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubuntu 24.04 do usług działających za HTTPS, z zaporą i alertami.
+Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubuntu 24.04 do usług dostępnych przez HTTPS, z zaporą i alertami.
 
-**Stan na 09.11.2026:** serwer postawiony według tej instrukcji, testy końcowe przeszły. Automatyzacja, dla której powstał (codzienny research artykułów), nie jest jeszcze zbudowana.
+**Stan:** serwer uruchomiłem i przetestowałem 09.11.2026. Dziś już nie działa, a repo pokazuje, jak był zbudowany i jak go odtworzyć. Automatyzacja, dla której powstał (codzienny research artykułów), nie została na nim zbudowana.
 
-## Co działa na serwerze
+## Z czego się składał
 
 | Usługa | Do czego służy | Dostęp z internetu |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubunt
 
 Serwer zainstalowałem z pomocą AI. Claude przygotował konfigurację i instrukcję, a ja według niej ręcznie wykonałem wszystkie kroki na serwerze.
 
-## Czego jeszcze brakuje
+## Czego w nim nie było
 
 - automatycznych kopii zapasowych,
 - właściwej automatyzacji researchu.
