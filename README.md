@@ -2,9 +2,9 @@
 
 Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubuntu 24.04 do usług dostępnych przez HTTPS, z zaporą i alertami.
 
-**Stan:** serwer uruchomiłem i przetestowałem 09.11.2026. Dziś już nie działa, a repo pokazuje, jak był zbudowany i jak go odtworzyć. Automatyzacja, dla której powstał (codzienny research artykułów), nie została na nim zbudowana.
+**Stan:** serwer uruchomiłem i przetestowałem 09.11.2026. Repo zawiera jego konfigurację i instrukcję, jak go odtworzyć. To fundament pod nową wersję automatyzacji codziennego researchu artykułów.
 
-## Z czego się składał
+## Z czego się składa
 
 | Usługa | Do czego służy | Dostęp z internetu |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubunt
 
 Serwer zainstalowałem z pomocą AI. Claude przygotował konfigurację i instrukcję, a ja według niej ręcznie wykonałem wszystkie kroki na serwerze.
 
-## Czego w nim nie było
+## Czego jeszcze w nim nie ma
 
 - automatycznych kopii zapasowych,
 - właściwej automatyzacji researchu.
