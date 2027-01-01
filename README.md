@@ -2,7 +2,7 @@
 
 Konfiguracja i instrukcja postawienia własnego serwera z n8n: od czystego Ubuntu 24.04 do usług dostępnych przez HTTPS, z zaporą i alertami.
 
-**Stan:** serwer uruchomiłem i przetestowałem 09.11.2026. Repo zawiera jego konfigurację i instrukcję, jak go odtworzyć. To fundament pod nową wersję automatyzacji codziennego researchu artykułów.
+**Stan:** serwer uruchomiłem i przetestowałem 09.11.2026. Serwer nie jest teraz uruchomiony, a repo zawiera jego konfigurację i instrukcję, jak go odtworzyć. Powstał pod nową wersję automatyzacji codziennego researchu artykułów.
 
 ## Z czego się składa
 
